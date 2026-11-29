@@ -1,8 +1,6 @@
-KAVPS CON Architecture & Design website starter
-1. Extract this ZIP.
-2. Open index.html in a browser to preview.
-3. Edit script.js and replace BUSINESS_EMAIL with your actual email.
-4. Update text, project images and contact details in index.html.
-5. Upload index.html, style.css, script.js and logo.webp (if included) to a GitHub repository.
-6. Enable GitHub Pages from repository Settings > Pages > Deploy from branch > main / root.
-Images are loaded from Unsplash while online. This is a front-end assignment site; form submits through the visitor's email app and does not store messages.
+KAVPS CON Architecture & Design — Project Gallery Update
+This update adds 13 project images, gallery category filters, and click-to-enlarge image viewing.
+To preview: open index.html in a browser.
+To update GitHub: upload the contents of this folder to your existing repository, keeping index.html, style.css, script.js and logo.webp at the repository root. Upload the projects folder too. Commit changes, then GitHub Pages updates automatically.
+Images are located in projects/. Do not upload only the ZIP archive to GitHub Pages.
+The enquiry form is still a mailto demo and requires setting BUSINESS_EMAIL in script.js.
