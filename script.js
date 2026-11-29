@@ -1,11 +1,29 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 // Set this to your real business email address before publishing.
 const BUSINESS_EMAIL='quaverlomba7@gmail.com';
-document.getElementById('contactForm').addEventListener('submit',function(e){
- e.preventDefault();const f=new FormData(this);
- const subject=encodeURIComponent('KAVPS CON Architecture Enquiry - '+f.get('type'));
- const body=encodeURIComponent('Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nProject: '+f.get('type')+'\nDetails: '+f.get('message'));
- window.location.href='mailto:'+BUSINESS_EMAIL+'?subject='+subject+'&body='+body;
+const FORMSPREE_URL='https://formspree.io/f/mjywdznl';
+const contactForm=document.getElementById('contactForm');
+contactForm.addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=new FormData(this);
+ const status=document.getElementById('formStatus');
+ const btn=this.querySelector('button[type=submit]');
+ f.append('_subject','KAVPS CON Architecture Enquiry - '+f.get('type'));
+ btn.disabled=true;btn.textContent='Sending...';
+ status.textContent='';
+ fetch(FORMSPREE_URL,{method:'POST',body:f,headers:{'Accept':'application/json'}})
+  .then(function(r){
+   if(r.ok){
+    contactForm.reset();
+    status.style.color='#1a7f37';
+    status.textContent='Thank you! Your enquiry has been sent. We will get back to you soon.';
+   }else{throw new Error('failed');}
+  })
+  .catch(function(){
+   status.style.color='#b42318';
+   status.textContent='Sorry, the enquiry could not be sent. Please try again or email '+BUSINESS_EMAIL+'.';
+  })
+  .finally(function(){btn.disabled=false;btn.textContent='Send Enquiry ↗';});
 });
 // Project gallery: category filters and image lightbox.
 document.querySelectorAll('.filter-btn').forEach(function(btn){
